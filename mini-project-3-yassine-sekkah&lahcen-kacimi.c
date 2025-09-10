@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-int ContainsKeyword(const char *sentence, const char *keyword)
+int ContainsKeyword(char *sentence, char *keyword)
 {
     return strstr(sentence, keyword) != NULL;
 }
@@ -18,7 +18,7 @@ int main()
     char *negatifs[] = {"sad", "bad", "bored"};
     char *neutre[] = {"neutral", "okay"};
 
-    char *PositifsReponses[] = {"That\"s awesome to hear !", "i am really glad you are feeling happy", "Happiness looks great on you!"};
+    char *PositifsReponses[] = {"That's awesome to hear !", "i am really glad you are feeling happy", "Happiness looks great on you!"};
     char *NegatifsReponses[] = {"I am sorry to hear that", "That sounds tough", "i am here for you if you need anything"};
     char *NeutreReponses[] = {"Thanks for sharing how you feel", "Thanks for letting me know"};
 
@@ -46,7 +46,7 @@ int main()
         {
             if (ContainsKeyword(UserAnswer, positifs[i]))
             {
-                int randomIndex = rand() % sizeof(positifs) / sizeof(positifs[0]);
+                int randomIndex = rand() % sizeof(PositifsReponses) / sizeof(PositifsReponses[0]);
                 printf("chatbot : ");
                 printf("%s\n", PositifsReponses[randomIndex]); // Choose a response
                 found = 1;
@@ -59,7 +59,7 @@ int main()
             {
                 if (ContainsKeyword(UserAnswer, negatifs[i]))
                 {
-                    int randomIndex = rand() % sizeof(negatifs) / sizeof(negatifs[0]);
+                    int randomIndex = rand() % sizeof(NegatifsReponses) / sizeof(NegatifsReponses[0]);
                     printf("chatbot : ");
                     printf("%s\n", NegatifsReponses[randomIndex]);
                     found = 1;
@@ -73,7 +73,7 @@ int main()
             {
                 if (ContainsKeyword(UserAnswer, neutre[i]))
                 {
-                    int randomIndex = rand() % sizeof(neutre) / sizeof(neutre[0]);
+                    int randomIndex = rand() % sizeof(NeutreReponses) / sizeof(NeutreReponses[0]);
                     printf("chatbot : ");
                     printf("%s\n", NeutreReponses[randomIndex]);
                     found = 1;
